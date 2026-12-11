@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC ETS — Cheick Idrissa Guidou Diaouga | Commerce Général & Acheminement de Gros Colis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0f1012;
+      --bg-charcoal: #17191d;
+      --bg-elevated: #202329;
+      --bg-ivory: #f6f4ef;
+      --bg-paper: #ffffff;
+      --ink-light: #f5f5f3;
+      --ink-muted: #a6abb5;
+      --ink-soft: #747a85;
+      --ink-dark: #121316;
+      --ink-slate: #444954;
+      --gold: #c9ae7a;
+      --gold-bright: #dcc391;
+      --gold-dim: rgba(201, 174, 122, 0.14);
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --border-light: rgba(18, 19, 22, 0.1);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* En-tête compact */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(15, 16, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .topbar-inner {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-plate {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-light);
+      color: var(--ink-dark);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      padding: 8px 14px;
+      border-radius: 7px;
+    }
+
+    .logo-rings {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .logo-rings span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.8px solid var(--ink-dark);
+    }
+
+    .brand-identity strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-identity span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .topbar-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(201, 174, 122, 0.22);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--ink-light);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(201, 174, 122, 0.08);
+    }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      color: var(--ink-light);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--bg-charcoal);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 16px 24px 22px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu a {
+      padding: 8px 0;
+      color: var(--ink-muted);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    /* Hero éditorial */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 68px 0 84px;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(201, 174, 122, 0.14), transparent 42%),
+        linear-gradient(155deg, #0f1012 0%, #1b1e24 62%, #121417 100%);
+    }
+
+    .dots-grid {
+      position: absolute;
+      top: 30px;
+      right: 36px;
+      display: grid;
+      grid-template-columns: repeat(6, 7px);
+      gap: 9px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .dots-grid span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.22fr 0.88fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201, 174, 122, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.1vw, 3.25rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      margin-bottom: 18px;
+    }
+
+    .hero-motto {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-left: 16px;
+      border-left: 3px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      color: #d2d6de;
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .highlight-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.88rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .highlight-item span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Portrait encadré */
+    .visual-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 332px;
+      height: 332px;
+      max-width: 100%;
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(201, 174, 122, 0.5));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .portrait-crop {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #272a30;
+      border: 4px solid var(--bg-obsidian);
+    }
+
+    .portrait-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .id-plaque {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 356px;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .id-plaque .name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-light);
+    }
+
+    .id-plaque .role {
+      font-size: 0.84rem;
+      color: var(--gold);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Section Services sur fond clair */
+    .services-band {
+      background: var(--bg-ivory);
+      color: var(--ink-dark);
+      padding: 88px 0;
+    }
+
+    .sec-head {
+      max-width: 700px;
+      margin-bottom: 46px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8a6c37;
+      margin-bottom: 10px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .sec-head p {
+      color: var(--ink-slate);
+      font-size: 1rem;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .card-service {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card-service:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(18, 19, 22, 0.08);
+    }
+
+    .card-service.active-service {
+      border: 2px solid var(--ink-dark);
+      box-shadow: 0 18px 40px rgba(18, 19, 22, 0.1);
+    }
+
+    .card-service.upcoming-service {
+      background: #efede7;
+      opacity: 0.9;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .num-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--ink-dark);
+      color: var(--gold);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-state {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-active {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .badge-soon {
+      background: #e5e7eb;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+    }
+
+    .card-service h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card-service p {
+      color: var(--ink-slate);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .detail-list {
+      list-style: none;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .detail-list li::before {
+      content: "— ";
+      color: #8a6c37;
+      font-weight: 700;
+    }
+
+    .card-action {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-dark);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 3px;
+      align-self: flex-start;
+    }
+
+    /* Bloc opérationnel Gros Colis */
+    .colis-banner {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .colis-banner .sec-tag {
+      color: var(--gold);
+    }
+
+    .colis-banner h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .colis-banner p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-box span {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .step-box strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+
+    .step-box p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Section Contact unique avec accès WhatsApp direct */
+    .contact-band {
+      background: var(--bg-obsidian);
+      padding: 88px 0;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .contact-band .sec-tag {
+      color: var(--gold);
+    }
+
+    .contact-band .sec-head p {
+      color: var(--ink-muted);
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .coordonnees-box {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .coord-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .coord-block p {
+      color: var(--ink-light);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .coord-block .sub-info {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .wa-box {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(201, 174, 122, 0.3);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .wa-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .wa-box p.wa-desc {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #d2d6de;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--ink-light);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .wa-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .wa-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pied de page */
+    footer {
+      background: #090a0c;
+      border-top: 1px solid var(--border-dark);
+      padding: 26px 0;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .chev {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-layout,
+      .cards-3,
+      .colis-banner,
+      .contact-panel,
+      .steps-grid,
+      .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-stage {
+        order: -1;
+      }
+
+      .topbar-cta .btn-ghost {
+        display: none;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand-identity {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#accueil" class="brand-lockup" aria-label="AC ETS Accueil">
+        <span class="logo-plate">
+          AC
+          <span class="logo-rings" aria-hidden="true"><span></span><span></span></span>
+          ETS
+        </span>
+        <div class="brand-identity">
+          <strong>Cheick Idrissa Guidou Diaouga</strong>
+          <span>Commerce Général & Gros Colis</span>
+        </div>
+      </a>
+
+      <div class="topbar-cta">
+        <a href="#services" class="btn-ghost">Services</a>
+        <a href="https://wa.me/22792754329?text=Bonjour%20AC%20ETS%2C%20je%20souhaite%20des%20informations%20sur%20le%20commerce%20g%C3%A9n%C3%A9ral%20et%20l%27acheminement%20de%20colis." target="_blank" rel="noopener noreferrer" class="btn-gold">
+          WhatsApp Direct
+        </a>
+        <button type="button" class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Ouvrir le menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+      <a href="#accueil" class="m-link">Accueil</a>
+      <a href="#services" class="m-link">Services & Acheminement de gros colis</a>
+      <a href="#contact" class="m-link">Coordonnées & WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="accueil">
+      <div class="dots-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="wrap hero-layout">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Commerce Général actif · Gros colis
+          </div>
+          <h1>Des solutions sur mesure pour vos défis de transport les plus complexes</h1>
+          <p class="hero-motto">Car avec nous l'excellence et la satisfaction du client prime</p>
+          <p class="hero-lead">
+            À travers <strong>AC ETS</strong>, <strong>Cheick Idrissa Guidou Diaouga</strong> met l'accent sur l'efficacité opérationnelle en <strong>Commerce Général</strong>, particulièrement l'acheminement de gros colis et la prise en charge fiable de vos commandes.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact-whatsapp" class="btn-gold" id="heroWaBtn">
+              Contacter sur WhatsApp
+            </a>
+            <a href="#services" class="btn-ghost">Voir l'état des services</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong>Gros colis</strong>
+              <span>Acheminement & suivi soigné</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Commerce Général</strong>
+              <span>Service actuellement opérationnel</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Koira Kano</strong>
+              <span>Point d'ancrage KK-20</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-stage">
+          <div class="portrait-frame">
+            <div class="portrait-crop">
+              <img src="portrait-cheick-idrissa.jpg" alt="Portrait de Cheick Idrissa Guidou Diaouga" />
+            </div>
+          </div>
+          <div class="id-plaque">
+            <div class="name">Cheick Idrissa Guidou Diaouga</div>
+            <div class="role">AC ETS · Koira Kano, KK-20</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-band" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">Périmètre d'activité</span>
+          <h2>État des services</h2>
+          <p>
+            Le pôle <strong>Commerce Général</strong> constitue notre activité opérationnelle immédiate, notamment pour l'acheminement des gros colis. Les volets Transit & Douanes et BTP figurent sur notre feuille de route.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <!-- Opérationnel -->
+          <article class="card-service active-service">
+            <div>
+              <div class="card-top">
+                <span class="num-box">01</span>
+                <span class="badge-state badge-active">Opérationnel</span>
+              </div>
+              <h3>Commerce Général</h3>
+              <p>Notre activité active aujourd'hui, centrée sur l'acheminement des gros colis, l'approvisionnement et la mise à disposition de marchandises.</p>
+              <ul class="detail-list">
+                <li>Acheminement de gros colis et charges volumineuses</li>
+                <li>Suivi de prise en charge et livraison</li>
+                <li>Approvisionnement et négoce général</li>
+              </ul>
+            </div>
+            <a href="#contact-whatsapp" class="card-action" data-topic="Commerce Général & Gros colis">Discuter sur WhatsApp →</a>
+          </article>
+
+          <!-- En préparation -->
+          <article class="card-service upcoming-service">
+            <div>
+              <div class="card-top">
+                <span class="num-box">02</span>
+                <span class="badge-state badge-soon">À venir</span>
+              </div>
+              <h3>Transit & Douanes</h3>
+              <p>Volet logistique et formalités douanières mentionné sur notre présentation institutionnelle, dont le déploiement opérationnel est prévu ultérieurement.</p>
+              <ul class="detail-list">
+                <li>Coordination des opérations de transit</li>
+                <li>Accompagnement documentaire et douanier</li>
+              </ul>
+            </div>
+            <a href="#contact-whatsapp" class="card-action" data-topic="Transit & Douanes (information)">S'informer sur WhatsApp →</a>
+          </article>
+
+          <!-- En préparation -->
+          <article class="card-service upcoming-service">
+            <div>
+              <div class="card-top">
+                <span class="num-box">03</span>
+                <span class="badge-state badge-soon">À venir</span>
+              </div>
+              <h3>BTP</h3>
+              <p>Prestations et appui matériel liés au Bâtiment et Travaux Publics, non encore activés en service courant à ce stade.</p>
+              <ul class="detail-list">
+                <li>Support logistique et matériaux de chantier</li>
+                <li>Solutions adaptées aux projets de construction</li>
+              </ul>
+            </div>
+            <a href="#contact-whatsapp" class="card-action" data-topic="BTP (information)">S'informer sur WhatsApp →</a>
+          </article>
+        </div>
+
+        <!-- Focus acheminement gros colis -->
+        <div class="colis-banner">
+          <div>
+            <span class="sec-tag">Focus opérationnel</span>
+            <h3>Acheminement de gros colis en toute clarté</h3>
+            <p>
+              Pour toute expédition ou réception de colis volumineux via notre pôle Commerce Général, préparez votre message en quelques secondes et ouvrez directement la discussion WhatsApp.
+            </p>
+            <a href="#contact-whatsapp" class="btn-gold">Préparer un envoi sur WhatsApp</a>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-box">
+              <span>ÉTAPE 01</span>
+              <strong>Nature & volume</strong>
+              <p>Précisez le type de colis, le poids approximatif et l'encombrement.</p>
+            </div>
+            <div class="step-box">
+              <span>ÉTAPE 02</span>
+              <strong>Trajet & point</strong>
+              <p>Indiquez le lieu de prise en charge et la destination souhaitée.</p>
+            </div>
+            <div class="step-box">
+              <span>ÉTAPE 03</span>
+              <strong>Confirmation</strong>
+              <p>Échangez directement sur WhatsApp pour organiser l'acheminement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact unique : numéros regroupés ici + bouton WhatsApp direct -->
+    <section class="contact-band" id="contact">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag">Contact unique</span>
+          <h2>Localisation, numéros & WhatsApp</h2>
+          <p>Toutes nos coordonnées sont regroupées ici. Utilisez le bouton WhatsApp pour ouvrir une discussion instantanée avec votre message pré-rempli.</p>
+        </div>
+
+        <div class="contact-panel">
+          <!-- Bloc unique rassemblant localisation et numéros -->
+          <div class="coordonnees-box">
+            <div>
+              <div class="coord-block" style="margin-bottom: 24px;">
+                <h3>Localisation</h3>
+                <p><strong>Koira Kano</strong></p>
+                <p class="sub-info">Référence : KK-20</p>
+              </div>
+
+              <div class="coord-block">
+                <h3>Numéros de contact</h3>
+                <p><strong>+227 92754329</strong></p>
+                <p><strong>+227 98894748</strong></p>
+                <p class="sub-info">Ligne principale & ligne secondaire pour vos demandes WhatsApp et appels.</p>
+              </div>
+            </div>
+
+            <div class="coord-block">
+              <h3>Responsable</h3>
+              <p><strong>Cheick Idrissa Guidou Diaouga</strong></p>
+              <p class="sub-info">AC ETS — Service opérationnel : Commerce Général (gros colis).</p>
+            </div>
+          </div>
+
+          <!-- Générateur d'ouverture directe sur WhatsApp -->
+          <div class="wa-box" id="contact-whatsapp">
+            <h3>Ouvrir la discussion WhatsApp</h3>
+            <p class="wa-desc">Renseignez les détails de votre colis ou de votre demande, puis cliquez pour lancer WhatsApp directement sur le numéro choisi.</p>
+
+            <form id="waForm">
+              <div class="field">
+                <label for="waLigne">Numéro WhatsApp cible</label>
+                <select id="waLigne" name="waLigne">
+                  <option value="22792754329">+227 92754329 (Ligne 1)</option>
+                  <option value="22798894748">+227 98894748 (Ligne 2)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="waNom">Votre nom</label>
+                <input type="text" id="waNom" name="waNom" placeholder="Ex. Moussa..." />
+              </div>
+
+              <div class="field">
+                <label for="waSujet">Objet de la demande</label>
+                <select id="waSujet" name="waSujet">
+                  <option value="Acheminement de gros colis (Commerce Général)">Acheminement de gros colis (Commerce Général)</option>
+                  <option value="Commerce Général">Commerce Général</option>
+                  <option value="Transit & Douanes (information)">Transit & Douanes (information)</option>
+                  <option value="BTP (information)">BTP (information)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="waMessage">Détails (colis, volume, trajet, disponibilité)</label>
+                <textarea id="waMessage" name="waMessage" placeholder="Ex. Bonjour, j'ai des gros colis à acheminer depuis..."></textarea>
+              </div>
+
+              <div class="wa-cta-row">
+                <button type="submit" class="btn-gold">Ouvrir sur WhatsApp</button>
+              </div>
+              <p class="wa-note" id="waStatus">Le bouton ouvre WhatsApp (application ou WhatsApp Web) avec votre texte prêt à envoyer.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AC ETS — Cheick Idrissa Guidou Diaouga</strong> · Koira Kano, KK-20
+      </div>
+      <div>
+        Commerce Général · Acheminement de gros colis
+      </div>
+      <div class="chev" aria-hidden="true">>>></div>
+    </div>
+  </footer>
+
+  <script>
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mLinks = document.querySelectorAll('.m-link');
+    const waForm = document.getElementById('waForm');
+    const waLigne = document.getElementById('waLigne');
+    const waNom = document.getElementById('waNom');
+    const waSujet = document.getElementById('waSujet');
+    const waMessage = document.getElementById('waMessage');
+    const waStatus = document.getElementById('waStatus');
+    const topicLinks = document.querySelectorAll('.card-action[data-topic]');
+
+    burgerBtn.addEventListener('click', () => {
+      const expanded = mobileMenu.classList.toggle('open');
+      burgerBtn.setAttribute('aria-expanded', String(expanded));
+      burgerBtn.textContent = expanded ? '✕' : '☰';
+    });
+
+    mLinks.forEach((el) => {
+      el.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        burgerBtn.textContent = '☰';
+      });
+    });
+
+    topicLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const topic = link.getAttribute('data-topic');
+        if (topic && waSujet) {
+          const decoded = topic.replace(/&/g, '&');
+          for (const opt of waSujet.options) {
+            if (opt.value === decoded) {
+              waSujet.value = decoded;
+              break;
+            }
+          }
+        }
+      });
+    });
+
+    function buildWhatsAppUrl(phoneDigits, nameVal, subjectVal, detailsVal) {
+      const lines = [
+        'Bonjour AC ETS (Cheick Idrissa Guidou Diaouga),',
+        `Objet : ${subjectVal}`
+      ];
+      if (nameVal) {
+        lines.push(`Nom : ${nameVal}`);
+      }
+      if (detailsVal) {
+        lines.push(`Détails : ${detailsVal}`);
+      }
+      const encoded = encodeURIComponent(lines.join('\n'));
+      return `https://wa.me/${phoneDigits}?text=${encoded}`;
+    }
+
+    waForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = waLigne.value;
+      const nom = waNom.value.trim();
+      const sujet = waSujet.value;
+      const details = waMessage.value.trim();
+      const url = buildWhatsAppUrl(phone, nom, sujet, details);
+
+      waStatus.textContent = `Ouverture de WhatsApp vers +${phone}...`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
